@@ -65,6 +65,14 @@
   figure: "images/papers/jhydrol2019simopt.jpg"
   first_author: true
 
+- title: "Four decades of reach-scale declines in total phosphorus across the Yellow River Basin driven by vegetation restoration and dam impoundment"
+  authors: "C. Fang, D. Li*, S. Tian, G. Liu, A. Sha, Y. Li"
+  journal: "Water Resources Research"
+  details: "62(10), e2025WR042728"
+  year: 2026
+  doi: "10.1029/2025WR042728"
+  first_author: false
+
 - title: "Improving watershed-scale daily nutrient simulation using a process-model-informed graph attention network with multi-source data integration"
   authors: "W. Wang, G. Liu, M. Wang, Y. Pan, Y. Ma, L. Yang, J. Sang, Z. Shen*, L. Chen*"
   journal: "Water Research"
