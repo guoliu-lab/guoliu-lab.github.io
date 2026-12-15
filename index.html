@@ -45,9 +45,9 @@ title: About
           <a class="btn" href="{{ site.lab.github }}" target="_blank" rel="noopener">GitHub</a>
           <a class="btn" href="mailto:{{ site.lab.email }}">Email</a>
         </div>
-        <div class="metrics" title="Source: Google Scholar, updated automatically">
+        <div class="metrics" title="Google Scholar · 2026-12-15 · i10-index 17">
           <div class="metric"><span class="metric-num" id="stat-pubs">25</span><span class="metric-label">Publications</span></div>
-          <div class="metric"><span class="metric-num" id="stat-cites">439</span><span class="metric-label">Citations</span></div>
+          <div class="metric"><span class="metric-num" id="stat-cites">469</span><span class="metric-label">Citations</span></div>
           <div class="metric"><span class="metric-num" id="stat-hindex">14</span><span class="metric-label">h-index</span></div>
         </div>
       </div>
@@ -72,7 +72,7 @@ title: About
       {% include publication.html pub=pub %}
       {%- endfor %}
     </ol>
-    <p class="more-link"><a href="{{ '/publications/' | relative_url }}">All {{ site.data.publications | size }} publications →</a></p>
+    <p class="more-link"><a href="{{ '/publications/' | relative_url }}">View publication list →</a></p>
   </section>
 
   <section id="contact">
@@ -91,6 +91,9 @@ title: About
       set('stat-pubs', d.publications);
       set('stat-cites', d.citations);
       set('stat-hindex', d.hindex);
+      document.querySelector('.metrics').title = [
+        'Google Scholar', d.updated, d.i10index != null && 'i10-index ' + d.i10index
+      ].filter(Boolean).join(' · ');
     })
     .catch(() => {}); // keep the baked-in numbers if the fetch fails
 </script>
