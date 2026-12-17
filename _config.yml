@@ -17,18 +17,21 @@ lab:
 
 # Top navigation; add a page here and it appears on every page
 nav:
-  - title: About
+  - title: Home
     url: /
-  - title: News
-    url: /news/
+  - title: Research
+    url: /#research
   - title: Publications
     url: /publications/
   - title: People
     url: /people/
+  - title: News
+    url: /news/
   - title: Contact
     url: /contact/
 
 exclude:
+  - 人员/
   - scripts/
   - README.md
   - Gemfile

@@ -30,12 +30,13 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if git diff --quiet data/scholar.json; then
+          cp data/scholar.json _data/metrics.json
+          if git diff --quiet data/scholar.json _data/metrics.json; then
             echo "No change in stats."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/scholar.json
+          git add data/scholar.json _data/metrics.json
           git commit -m "Update Google Scholar stats"
           git push

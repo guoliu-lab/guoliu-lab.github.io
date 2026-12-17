@@ -1,99 +1,75 @@
 ---
 layout: default
-title: About
+title: Home
 ---
-
-<header class="hero" id="top">
-  <div class="hero-inner">
-    <img class="hero-logo" src="{{ '/images/logo.png' | relative_url }}" alt="{{ site.title }} logo">
-    <div class="hero-text">
-      <h1>{{ site.title }}</h1>
-      <p class="tagline">A joint research group in China</p>
-      <p class="hero-desc">We are a joint research group initiated by Peking University in 2025. We study how climate change and human activities reshape water quality and nutrient cycles across watersheds — from urban stormwater to global riverine fluxes to the ocean — by combining process-based watershed models, machine learning, and large-scale data synthesis. Our participating institutions include <a href="https://english.pku.edu.cn/" target="_blank" rel="noopener">Peking University</a>, <a href="https://english.bnu.edu.cn/" target="_blank" rel="noopener">Beijing Normal University</a>, the <a href="http://english.rcees.cas.cn/" target="_blank" rel="noopener">Research Center for Eco-Environmental Sciences (CAS)</a>, <a href="https://www.usts.edu.cn/" target="_blank" rel="noopener">Suzhou University of Science and Technology</a>, and <a href="https://www.hebeu.edu.cn/" target="_blank" rel="noopener">Hebei University of Engineering</a>, whose members work together to bring field observation, modeling, and data science to shared questions.</p>
-      <ul class="tags hero-tags">
-        <li>Watershed hydrology &amp; water quality</li>
-        <li>Global nutrient (N/P) cycles</li>
-        <li>Nonpoint source pollution</li>
-        <li>Machine learning + process models</li>
-      </ul>
-    </div>
-  </div>
-</header>
-
 <main>
-
-  <section id="about">
-    <h2>About Me</h2>
-    <div class="profile">
-      <img class="portrait" src="{{ '/images/profile.jpg' | relative_url }}" alt="Portrait of {{ site.lab.pi }}"
-           onerror="this.outerHTML='<div class=&quot;portrait portrait-fallback&quot;>GL</div>'">
-      <div class="profile-text">
-        <h3 class="profile-name">{{ site.lab.pi }} <span class="cn-name">{{ site.lab.pi_cn }}</span></h3>
-        <p>
-          I am Guo Liu, a postdoctoral researcher at <a href="https://cese.pku.edu.cn/" target="_blank" rel="noopener">Peking University</a>.
-          I lead the Watershed Environment Lab.
-          My research sits at the interface of <strong>hydrology</strong>, <strong>biogeochemistry</strong>, and
-          <strong>data science</strong>. I develop watershed models coupled with machine learning to understand and manage
-          nonpoint source pollution, and I synthesize global datasets to quantify how humans have altered riverine
-          nutrient fluxes to the ocean. My recent work on
-          <a href="https://doi.org/10.1126/sciadv.ady5884" target="_blank" rel="noopener">human alterations to global riverine phosphorus fluxes</a>
-          was published in <em>Science Advances</em>.
-        </p>
-        <div class="hero-links">
-          <a class="btn" href="{{ site.lab.scholar }}" target="_blank" rel="noopener">Google Scholar</a>
-          <a class="btn" href="{{ site.lab.researchgate }}" target="_blank" rel="noopener">ResearchGate</a>
-          <a class="btn" href="{{ site.lab.github }}" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="mailto:{{ site.lab.email }}">Email</a>
-        </div>
-        <div class="metrics" title="Google Scholar · 2026-12-15 · i10-index 17">
-          <div class="metric"><span class="metric-num" id="stat-pubs">25</span><span class="metric-label">Publications</span></div>
-          <div class="metric"><span class="metric-num" id="stat-cites">469</span><span class="metric-label">Citations</span></div>
-          <div class="metric"><span class="metric-num" id="stat-hindex">14</span><span class="metric-label">h-index</span></div>
-        </div>
-      </div>
+ <section class="hero" aria-label="Watershed landscapes">
+  <div class="scenes" aria-hidden="true">
+   <img class="shown" src="/images/braids.png" alt="" fetchpriority="high">
+   <img src="/images/bend.png" alt="" fetchpriority="low">
+   <img src="/images/coast.png" alt="" fetchpriority="low">
+  </div>
+  <div class="wrap hero-body">
+   <div class="intro">
+    <div class="kicker"><span></span>Peking University &nbsp; / &nbsp; Beijing, China</div>
+    <h1>Watershed<br>Environment <em>Lab</em></h1>
+    <p>We study how climate change and human activities shape water quality, nutrient cycles, and aquatic ecosystems from watersheds to oceans.</p>
+   </div>
+   <div class="controls">
+    <a class="explore" href="#research"><span>↓</span>Explore our research</a>
+    <div class="switch" role="group" aria-label="AI-generated landscape illustrations">
+     <span class="scene-name" aria-live="polite">Braided river</span>
+     <span class="meter"><i></i></span>
+     <span class="num">01 / 03</span>
+     <button aria-label="Previous landscape" data-delta="-1">←</button><button aria-label="Next landscape" data-delta="1">→</button>
     </div>
-  </section>
-
-  <section id="news">
-    <h2>Latest News</h2>
-    <ul class="news-list">
-      {%- for item in site.data.news limit: 3 %}
-      <li><span class="news-date">{{ item.date }}</span><span class="news-text">{{ item.text }}</span></li>
-      {%- endfor %}
-    </ul>
-    <p class="more-link"><a href="{{ '/news/' | relative_url }}">All news →</a></p>
-  </section>
-
-  <section id="publications">
-    <h2>Selected Publications</h2>
-    <ol class="pubs featured">
-      {%- assign selected = site.data.publications | where: "first_author", true %}
-      {%- for pub in selected limit: 3 %}
-      {% include publication.html pub=pub %}
-      {%- endfor %}
-    </ol>
-    <p class="more-link"><a href="{{ '/publications/' | relative_url }}">View publication list →</a></p>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    {% include contact.html %}
-  </section>
-
+   </div>
+  </div>
+ </section>
+ <section id="research" class="wrap block">
+  <div class="heading"><h2>Our research</h2><p>We combine field observations, watershed models, and machine learning to trace water and nutrients across scales.</p></div>
+  <div class="topics">
+  {% for t in site.data.topics %}
+   <a class="topic" href="https://doi.org/{{ t.doi }}" target="_blank" rel="noopener">
+    <div class="key"><span>0{{ forloop.index }}</span><span aria-hidden="true">↗</span></div>
+    <img src="/images/{{ t.art }}.svg" alt="">
+    <h3>{{ t.title }}</h3><p>{{ t.question }}</p>
+   </a>
+  {% endfor %}
+  </div>
+ </section>
+ <section class="features">
+  <div class="wrap block">
+   <div class="heading"><h2>Research highlights</h2><a class="more" href="/publications/">All publications <span>↗</span></a></div>
+   <div class="feature-grid">
+   {% assign chosen = "10.1126/sciadv.ady5884,10.1029/2025WR042724" | split: "," %}
+   {% for doi in chosen %}
+    {% assign p = site.data.publications | where: 'doi', doi | first %}
+    <article>
+     <button class="figure" data-detail aria-label="Enlarge figure from {{ p.title }}"><img src="/{{ p.figure }}" alt="{% if forloop.first %}Map and continental distribution of total phosphorus fluxes{% else %}Phosphorus transport and sediment release in a reservoir{% endif %}" loading="lazy"><span>＋</span></button>
+     <div class="label">{{ p.journal }} &nbsp; / &nbsp; {{ p.year }}</div>
+     <h3><a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.title }} ↗</a></h3>
+    </article>
+   {% endfor %}
+   </div>
+  </div>
+ </section>
+ <section class="wrap block split">
+  <div><h2>Latest news</h2><a class="more" href="/news/">All news <span>↗</span></a></div>
+  {% include updates.html count=3 %}
+ </section>
+ <section class="collective"><div class="wrap block split">
+  <div><h2>Our team</h2><a class="more" href="/people/">Meet the team <span>↗</span></a></div>
+  <div class="team-overview">
+   <p>Guowangchen Liu leads the Watershed Environment Lab, a research group founded at Peking University in 2025.</p>
+   <div class="team-strip">
+    {% for person in site.data.people %}
+     <a href="{% if person.name == site.lab.pi %}/guowangchen-liu/{% else %}/people/#{{ person.name | slugify }}{% endif %}" aria-label="{{ person.name }} {{ person.name_cn }}" title="{{ person.name }} · {{ person.name_cn }}">
+      <img src="/{{ person.photo }}" loading="lazy" alt="{{ person.name }}">
+     </a>
+    {% endfor %}
+   </div>
+  </div>
+ </div></section>
 </main>
-
-<script>
-  // Live metrics from Google Scholar, refreshed by scripts/update_scholar_local.sh
-  fetch('{{ "/data/scholar.json" | relative_url }}')
-    .then(r => r.json())
-    .then(d => {
-      const set = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.textContent = v; };
-      set('stat-pubs', d.publications);
-      set('stat-cites', d.citations);
-      set('stat-hindex', d.hindex);
-      document.querySelector('.metrics').title = [
-        'Google Scholar', d.updated, d.i10index != null && 'i10-index ' + d.i10index
-      ].filter(Boolean).join(' · ');
-    })
-    .catch(() => {}); // keep the baked-in numbers if the fetch fails
-</script>
+<dialog><button aria-label="Close figure">×</button><img alt=""></dialog>

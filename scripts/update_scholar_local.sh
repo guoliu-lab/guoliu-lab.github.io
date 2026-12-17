@@ -7,12 +7,13 @@ cd "${0:A:h}/.."
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] fetching scholar stats"
 /usr/bin/python3 scripts/fetch_scholar.py
 
-if git diff --quiet data/scholar.json; then
+cp data/scholar.json _data/metrics.json
+if git diff --quiet data/scholar.json _data/metrics.json; then
   echo "no change"
   exit 0
 fi
 
-git add data/scholar.json
+git add data/scholar.json _data/metrics.json
 git commit -m "Update Google Scholar stats"
 git push
 echo "pushed updated stats"

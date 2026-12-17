@@ -2,28 +2,18 @@
 layout: default
 title: Publications
 permalink: /publications/
-description: Peer-reviewed publications of the Watershed Environment Lab.
 ---
-
-<main>
-  <section id="publications">
-    <h2>Publications</h2>
-    {% include pub-note.html %}
-
-    <h3>Selected First-Author Papers</h3>
-    <ol class="pubs featured">
-      {%- assign first = site.data.publications | where: "first_author", true %}
-      {%- for pub in first %}
-      {% include publication.html pub=pub %}
-      {%- endfor %}
-    </ol>
-
-    <h3>Co-Authored Papers</h3>
-    <ol class="pubs">
-      {%- assign co = site.data.publications | where_exp: "p", "p.first_author != true" %}
-      {%- for pub in co %}
-      {% include publication.html pub=pub %}
-      {%- endfor %}
-    </ol>
-  </section>
+<main class="wrap block pub-page">
+ <div class="label">Watershed Environment Lab</div><h1>Publications</h1>
+ <div class="find"><input id="filter" type="search" aria-label="Search papers" placeholder="Search titles, authors, journals or years"><span id="found" aria-live="polite"></span></div>
+ <p class="note">* Corresponding author &nbsp; · &nbsp; <a href="{{ site.lab.scholar }}">Google Scholar ↗</a></p>
+ {% assign papers = site.data.publications | group_by:"year" | sort:"name" | reverse %}
+ {% for group in papers %}
+ <section class="paper-group split">
+  <h2>{{ group.name }}</h2>
+  <ol class="pubs">
+  {% for pub in group.items %}{% include publication.html pub=pub %}{% endfor %}
+  </ol>
+ </section>
+ {% endfor %}
 </main>

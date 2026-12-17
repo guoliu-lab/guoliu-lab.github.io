@@ -1,0 +1,21 @@
+---
+layout: default
+title: Guowangchen Liu
+permalink: /guowangchen-liu/
+---
+<main class="wrap block split profile">
+ <img src="/images/profile.jpg" alt="Guowangchen Liu">
+ <div>
+  <div class="label">Principal investigator &nbsp; / &nbsp; Watershed Environment Lab</div>
+  <h1>{{ site.lab.pi }} <small>{{ site.lab.pi_cn }}</small></h1>
+  <p>I am Guo Liu, a postdoctoral researcher at <a href="https://cese.pku.edu.cn/">Peking University</a> and the leader of the Watershed Environment Lab.</p>
+  <p>I combine watershed models with machine learning to understand and manage nonpoint source pollution. I also bring together global datasets to study how people have changed the flow of nutrients from rivers to the ocean.</p>
+  <div class="social"><a href="{{ site.lab.scholar }}">Google Scholar ↗</a><a href="{{ site.lab.researchgate }}">ResearchGate ↗</a><a href="{{ site.lab.github }}">GitHub ↗</a><a href="mailto:{{ site.lab.email }}">Email ↗</a></div>
+  {% assign s=site.data.metrics %}
+  <dl><div><dt>Publications</dt><dd>{{ s.publications }}</dd></div><div><dt>Citations</dt><dd>{{ s.citations }}</dd></div><div><dt>h-index</dt><dd>{{ s.hindex }}</dd></div><div><dt>i10-index</dt><dd>{{ s.i10index }}</dd></div></dl>
+  <p class="note">Google Scholar · {{ s.updated | date:"%d %B %Y" }}</p>
+  <h2>Selected first-author papers</h2>
+  <ol class="pubs">{% assign papers=site.data.publications | where:"first_author",true %}{% for pub in papers %}{% include publication.html pub=pub %}{% endfor %}</ol>
+  <a href="/publications/" class="more">All publications ↗</a>
+ </div>
+</main>

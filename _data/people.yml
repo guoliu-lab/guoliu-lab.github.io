@@ -17,3 +17,67 @@
   interests: Watershed hydrology, nutrient cycles, machine learning
   photo: images/profile.jpg
   email: gliu@pku.edu.cn
+
+- name: Haoqi Yang
+  name_cn: "杨皓琦"
+  role: "PhD Candidate"
+  institution: "Research Center for Eco-Environmental Sciences (CAS)"
+  interests: "Watershed modeling, water quality dynamics, nutrient cycling, and environmental equilibrium"
+  photo: "images/people/haoqi-yang.jpeg"
+  email: "yanghqjlu@163.com"
+
+- name: Yinping Lin
+  name_cn: "蔺银平"
+  role: "Master’s Student"
+  institution: "China Agricultural University"
+  interests: "Cold-region hydrology, runoff generation, and hydrological modeling in permafrost and seasonally frozen soils"
+  photo: "images/people/yinping-lin.png"
+  email: "linyp23@163.com"
+
+- name: Yong Sun
+  name_cn: "孙勇"
+  role: "Master’s Student"
+  institution: "Hebei University of Engineering"
+  interests: "AI agents for hydrological modeling, water pollution simulation, and pollution source identification"
+  photo: "images/people/yong-sun.png"
+  email: "sunyong2027@126.com"
+
+- name: Lijin Zhang
+  name_cn: "张李晋"
+  role: "Master’s Student"
+  institution: "Hebei University of Engineering"
+  interests: "River water quality prediction, deep learning, and concentration–discharge (C–Q) diagnostics"
+  photo: "images/people/lijin-zhang.jpg"
+  email: "zhanglijin12@gmail.com"
+
+- name: Sinuo Li
+  name_cn: "李思诺"
+  role: "Master’s Student"
+  institution: "Hebei University of Engineering"
+  interests: "Source–process–sink relationships, machine learning, and model calibration with large language models"
+  photo: "images/people/sinuo-li.jpg"
+  email: "15809898623@163.com"
+
+- name: Menghan Yuan
+  name_cn: "袁梦涵"
+  role: "Master’s Student"
+  institution: "Suzhou University of Science and Technology"
+  interests: "Water pollution control, watershed water quality modeling, nitrogen and phosphorus fluxes, and coupled watershed models"
+  photo: "images/people/menghan-yuan.jpeg"
+  email: "15798631218@163.com"
+
+- name: Shuo Wang
+  name_cn: "王硕"
+  role: "Master’s Student"
+  institution: "Suzhou University of Science and Technology"
+  interests: "Theory and technology of environmental pollution control"
+  photo: "images/people/shuo-wang.png"
+  email: "18226648685@163.com"
+
+- name: Jinxian Xia
+  name_cn: "夏金娴"
+  role: "Master’s Student"
+  institution: "Suzhou University of Science and Technology"
+  interests: "Watershed pollution at large spatial scales"
+  photo: "images/people/jinxian-xia.jpeg"
+  email: "zhangsanfei111@gmail.com"

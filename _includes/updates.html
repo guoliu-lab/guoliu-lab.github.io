@@ -1,0 +1,5 @@
+<ul class="updates">
+ {% for item in site.data.news limit:include.count %}
+ <li><time datetime="{{ item.date }}">{{ item.date | append: '-01' | date: '%b %Y' }}</time><div>{{ item.text }}</div></li>
+ {% endfor %}
+</ul>

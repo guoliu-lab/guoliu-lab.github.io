@@ -1,10 +1,9 @@
-<nav class="navbar">
-  <div class="nav-inner">
-    <a class="nav-name" href="{{ '/' | relative_url }}"><img class="nav-logo" src="{{ '/images/logo.png' | relative_url }}" alt="{{ site.title }} logo">{{ site.title }}</a>
-    <div class="nav-links">
-      {%- for item in site.nav %}
-      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active"{% endif %}>{{ item.title }}</a>
-      {%- endfor %}
-    </div>
-  </div>
-</nav>
+<header class="masthead">
+ <div class="wrap bar">
+  <a href="/" class="brand" aria-label="Watershed Environment Lab home">{% include mark.html %}WEL</a>
+  <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  <nav id="links" aria-label="Main">
+   {% for item in site.nav %}<a href="{{ item.url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}{% if forloop.last %} <span aria-hidden="true">↗</span>{% endif %}</a>{% endfor %}
+  </nav>
+ </div>
+</header>
